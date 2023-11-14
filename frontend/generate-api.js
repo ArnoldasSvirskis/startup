@@ -1,9 +1,10 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 require('dotenv').config();
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 
 const baseUrl = process.env.VITE_GENERATE_API_BASE_URL;
-const swaggerPath = process.env.SWAGGER_PATH || '/swagger/v1/swagger.json';
+const swaggerPath = process.env.VITE_SWAGGER_PATH || '/swagger/v1/swagger.json';
 
 if (!baseUrl) {
     console.error('❌ Missing VITE_API_BASE_URL in .env');
@@ -14,6 +15,7 @@ const swaggerUrl = `${baseUrl.replace(/\/$/, '')}${swaggerPath}`;
 const outputDir = './src/api/generated';
 const clientFile = './src/api/client.ts';
 const indexFile = './src/api/index.ts';
+const requestFile = './src/api/shell-request.ts';
 
 // ✅ Ensure output dir exists
 if (!fs.existsSync(outputDir)) {
@@ -21,17 +23,17 @@ if (!fs.existsSync(outputDir)) {
     console.log(`📁 Created: ${outputDir}`);
 }
 
-// ✅ Build single-line command
 const cmd = [
     'npx openapi-typescript-codegen',
     `--input "${swaggerUrl}"`,
     `--output "${outputDir}"`,
     '--client axios',
-    '--useUnionTypes true',
+    '--useUnionTypes',
     '--exportCore true',
     '--exportServices true',
-    '--exportModels true',
+    '--exportModels true'
 ].join(' ');
+
 
 console.log(`⚙️ Generating API client from: ${swaggerUrl}`);
 execSync(cmd, { stdio: 'inherit' });
@@ -44,6 +46,7 @@ const clientConfig = `/**
 import { OpenAPI } from './generated/core/OpenAPI';
 
 OpenAPI.BASE = import.meta.env.VITE_API_BASE_URL || '${baseUrl}';
+OpenAPI.WITH_CREDENTIALS = true;
 OpenAPI.TOKEN = async () => {
   const token = localStorage.getItem('access_token');
   return token ?? '';
