@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Energus.EnNerio.Assistant/Energus.EnNerio.Assistant.csproj" />
+    <Project Path="src/Energus.EnNerio.Assistant.AppHost/Energus.EnNerio.Assistant.AppHost.csproj" />
+    <Project Path="src/Energus.EnNerio.Assistant.ServiceDefaults/Energus.EnNerio.Assistant.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Energus.EnNerio.Assistant.Tests/Energus.EnNerio.Assistant.Tests.csproj" />
+  </Folder>
+</Solution>
