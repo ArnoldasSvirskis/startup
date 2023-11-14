@@ -61,16 +61,24 @@ public static class ServiceCollectionExtensions
         {
             var settings = sp.GetRequiredService<IOptions<ChatBotSettings>>().Value;
             var client = settings.ChatClients.First(cs => cs.Model == Constants.OpenAiGpt51);
-
-            return new ChatClient(client.Model, new ApiKeyCredential(client.ApiKey)).AsIChatClient();
+            var apiKey = client.ApiKey == ""
+                ? Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+                : client.ApiKey;
+            return apiKey == null
+                ? throw new InvalidOperationException("OpenAI API key is not set.")
+                : new ChatClient(client.Model, new ApiKeyCredential(apiKey)).AsIChatClient();
         });
 
         services.AddKeyedChatClient(Constants.AnthropicClaudeHaiku45, (sp) =>
         {
             var settings = sp.GetRequiredService<IOptions<ChatBotSettings>>().Value;
             var client = settings.ChatClients.First(cs => cs.Model == Constants.AnthropicClaudeHaiku45);
-
-            return new ChatClient(client.Model, new ApiKeyCredential(client.ApiKey)).AsIChatClient();
+            var apiKey = client.ApiKey == ""
+                ? Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
+                : client.ApiKey;
+            return apiKey == null
+                ? throw new InvalidOperationException("Anthropic API key is not set.")
+                : new ChatClient(client.Model, new ApiKeyCredential(apiKey)).AsIChatClient();
         });
     }
 }
