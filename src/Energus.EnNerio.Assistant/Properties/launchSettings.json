@@ -6,6 +6,8 @@
       "launchUrl": "swagger",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
+        "ANTHROPIC_API_KEY": "aaa",
+        "OPENAI_API_KEY": "bbb",
         "ENERGUS_CONFIG": "{\"influxDb\":{\"bucket\":\"init-bucket\",\"db\":\"mydb\",\"host\":\"192.168.0.48\",\"organization\":\"energus-innovations\",\"password\":\"admin-password\",\"port\":32004,\"token\":\"mgKnsvT3_yXq4WYCp7Ct4onH08P32_K0zJjXoF5PkVGBLYo-pyy2KOyI7pQ8t3JAf0ghKphjQTci0w6smSy0Kg==\",\"username\":\"admin\"},\"mongodb\":{\"host\":\"192.168.0.48\",\"password\":\"example\",\"port\":32005,\"username\":\"root\"},\"msSqlConnection\":{\"dev\":\"Server=192.168.0.154\\\\DEV,1435;Database=EnergusDB1;User Id=test;Password=gorantifex91+;TrustServerCertificate=True\",\"prod\":\"Server=192.168.0.157;Database=EnergusDB1;User Id=test;Password=gorantifex91+;TrustServerCertificate=True\"},\"rabbitmq\":{\"host\":\"192.168.0.48\",\"password\":\"guest\",\"port\":31672,\"prefetchCount\":1,\"username\":\"guest\",\"virtualHost\":\"/\"},\"redis\":{\"host\":\"192.168.0.48\",\"port\":32289}}"
       },
       "dotnetRunMessages": true,

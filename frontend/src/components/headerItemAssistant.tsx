@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Sparkles } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
-import {MenuComponentProps, PanelMode, PanelOptions} from "@energus/ennerio-shell";
-import {Button} from "@energus/ennerio-ui";
+import { MenuComponentProps } from "@energus/ennerio-shell";
+import { Button } from "@energus/ennerio-ui";
 
 export const HeaderItemAssistant: React.FC<MenuComponentProps> = (props) => {
     useTranslation('assistant');
