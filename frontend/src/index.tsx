@@ -2,7 +2,7 @@ import type { PiletApi } from '@energus/ennerio-shell';
 import {setI18n} from "react-i18next";
 import en from './locales/en/assistant.json';
 import lt from './locales/lt/assistant.json';
-import ChatBot from "@/features/chatBot";
+import AssistantPanel from './features/ai-assistant/components/AssistantPanel';
 import {HeaderItemAssistant, ShellPanelHeader, ShellPanelItems} from "@/components";
 
 
@@ -17,6 +17,6 @@ export function setup(app: PiletApi) {
   app.getI18n().setDefaultNamespace(appName);
 
   app.registerHeaderItem(appName,HeaderItemAssistant)
-  app.shellPanelRegister( ChatBot,ShellPanelHeader,ShellPanelItems);
+  app.shellPanelRegister( AssistantPanel,ShellPanelHeader,ShellPanelItems);
 
 }

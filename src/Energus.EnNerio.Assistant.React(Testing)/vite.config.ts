@@ -11,17 +11,17 @@ export default defineConfig(({ mode }) => ({
     allowedHosts: ["unlearnt-chace-deposable.ngrok-free.dev"],
     proxy: {
       '/v1': {
-        target: 'http://localhost:5018',
+        target: 'https://analytics1.energus.lt',
         changeOrigin: true,
         secure: false,
       },
-      '/api': {
-        target: 'http://localhost:5326',
+      '/api/assistant': {
+        target: 'http://192.168.0.48:32031',
         changeOrigin: true,
         secure: true,
       },
-      '/orchestration-agent': {
-        target: 'http://localhost:5326',
+      '/api/assistant/orchestration-agent': {
+        target: 'http://192.168.0.48:32031',
         changeOrigin: true,
         secure: true,
       },

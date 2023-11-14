@@ -1,7 +1,6 @@
 using Asp.Versioning;
 using Energus.EnNerio.Assistant.Models;
 using Energus.EnNerio.Assistant.Services.Abstractions;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;

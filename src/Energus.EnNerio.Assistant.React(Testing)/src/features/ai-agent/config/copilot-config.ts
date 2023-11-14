@@ -7,7 +7,7 @@
 
 // AG-UI endpoint URL - use full URL in production, proxy path in development
 const AGENT_BASE = import.meta.env.DEV 
-  ? "" 
+  ? "http://192.168.0.48:32031/api/assistant" 
   : "https://unlearnt-chace-deposable.ngrok-free.dev";
 export const AGUI_RUNTIME_URL = import.meta.env.VITE_AGUI_RUNTIME_URL || `${AGENT_BASE}/orchestration-agent`;
 
