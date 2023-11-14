@@ -19,8 +19,6 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
-    builder.AddServiceDefaults();
-
     builder.Services.AddOptions<ChatBotSettings>()
         .Bind(builder.Configuration.GetSection(ChatBotSettings.SectionName))
         .ValidateDataAnnotations()
