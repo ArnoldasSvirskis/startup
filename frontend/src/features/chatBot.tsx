@@ -1,5 +1,8 @@
 import * as React from "react";
 import {BaseComponentProps} from "@energus/ennerio-shell";
+import {CopilotKit} from "@copilotkit/react-core";
+import {CopilotChat } from "@copilotkit/react-ui";
+import {AGENT_NAME, AGUI_RUNTIME_URL, CHAT_LABELS} from "@/features/config";
 
 export const ChatBot: React.FC<BaseComponentProps> = ({ piral }) => {
     const [token, setToken] = React.useState<string | null>(null);
@@ -19,20 +22,17 @@ export const ChatBot: React.FC<BaseComponentProps> = ({ piral }) => {
     }, [piral]);
 
     return (
-        <div className="h-full flex flex-col p-2">
-            <div className="font-medium mb-2">
-                This is my chat bot
-            </div>
-            <div>AccessToken:</div>
-            <div
-                className="text-xs whitespace-pre-wrap"
-                style={{overflowWrap: "anywhere"}}
-            >
-                {token ? token : "No access token"}
-            </div>
-        </div>
-    )
-        ;
+        <CopilotKit
+            runtimeUrl={AGUI_RUNTIME_URL}
+            agent={AGENT_NAME}
+            headers={{
+                Authorization: `Bearer ${token}`,
+            }}
+        >
+            <CopilotChat labels={CHAT_LABELS} />
+
+        </CopilotKit>
+    );
 };
 
 export default ChatBot;
