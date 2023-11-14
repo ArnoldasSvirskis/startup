@@ -2,7 +2,7 @@ import type { PiletApi } from '@energus/ennerio-shell';
 import {setI18n} from "react-i18next";
 import en from './locales/en/assistant.json';
 import lt from './locales/lt/assistant.json';
-import ChatBot from "@/features/copilot/chatBot";
+import ChatBot from "@/features/chatBot";
 import {HeaderItemAssistant, ShellPanelHeader, ShellPanelItems} from "@/components";
 
 
