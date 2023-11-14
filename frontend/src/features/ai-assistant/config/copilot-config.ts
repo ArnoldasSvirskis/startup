@@ -6,10 +6,8 @@
  */
 
 // AG-UI endpoint URL - use full URL in production, proxy path in development
-const AGENT_BASE = import.meta.env.DEV 
-  ? "http://192.168.0.48:32031/api/assistant" 
-  : "https://unlearnt-chace-deposable.ngrok-free.dev";
-export const AGUI_RUNTIME_URL = import.meta.env.VITE_AGUI_RUNTIME_URL || `${AGENT_BASE}/orchestration-agent`;
+const AGENT_BASE = (import.meta.env.VITE_AGUI_RUNTIME_URL || window.location.origin).replace(/\/$/, "");
+export const AGUI_RUNTIME_URL = import.meta.env.VITE_AGUI_RUNTIME_URL || `${AGENT_BASE}/api/assistant/orchestration-agent`;
 
 // Agent name (if using named agents)
 export const AGENT_NAME = import.meta.env.VITE_AGENT_NAME || "default";
@@ -30,3 +28,5 @@ You can help users:
 - Generate insights and recommendations
 
 Be concise and helpful. When the user asks to change filters or navigate, use the available tools.`;
+
+
