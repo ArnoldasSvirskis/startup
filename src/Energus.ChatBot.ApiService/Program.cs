@@ -6,7 +6,6 @@ using Energus.ChatBot.ApiService.Extensions;
 using Energus.ChatBot.ApiService.Services.Abstractions;
 using Energus.ChatBot.ApiService.Services.Agents;
 using Energus.ChatBot.ApiService.Services.Conversations;
-using Energus.ChatBot.ApiService.Services.Threads;
 using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.DevUI;
 using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
@@ -40,7 +39,6 @@ try
 
     builder.Services.AddSingleton(TimeProvider.System);
     builder.Services.AddKeyedSingleton<IMcpClient>("analytics", (sp, _) => ActivatorUtilities.CreateInstance<AnalyticsMcpClient>(sp));
-    builder.Services.AddSingleton<IThreadStore, InMemoryThreadStore>();
     var mongoConnection = builder.Configuration.GetConnectionString("mongo")
         ?? builder.Configuration.GetConnectionString("mongodb")
         ?? "mongodb://localhost:27017";
@@ -68,7 +66,6 @@ try
         };
     });
     builder.Services.AddSingleton<IAgent, OrhestrationAgent>();
-    builder.Services.AddSingleton<IAgentService, AgentService>();
     builder.Services.AddSingleton<MongoChatHistoryRepository>();
     builder.Services.AddHostedService<MongoChatStoreInitializer>();
 

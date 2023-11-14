@@ -3,7 +3,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var apiService = builder.AddProject<Projects.Energus_ChatBot_ApiService>("apiservice")
     .WithHttpHealthCheck("/health");
 
-builder.AddNpmApp("frontend", "../Energus.ChatBot.React")
+builder.AddNpmApp("frontend", "../Energus.ChatBot.React", "dev")
     .WithReference(apiService)
     .WithHttpEndpoint(env: "PORT")
     .WithExternalHttpEndpoints();
