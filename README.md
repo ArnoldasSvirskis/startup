@@ -1,20 +1,48 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+```flux
+metaData = from(bucket: "metadata")
+  |> range(start: 0) 
+  |> filter(fn: (r) => r["_measurement"] == "object_parameter")
+  |> filter(fn: (r) => r["_field"] == "area")
+  |> last()
+  |> drop(columns: ["_measurement","_start","_stop","_time"])
+  |> pivot(
+    rowKey: ["CustomerId", "EseObjectId"],
+    columnKey: ["_field"],
+    valueColumn: "_value"
+  )
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+data = from(bucket: "current")
+  |> range(start: -12mo, stop: 11mo)
+  |> filter(fn: (r) =>
+    r["DataDomain"] == "energy-consumption-refrigeration" or
+    r["DataDomain"] == "energy-consumption-outdoor-lighting" or
+    r["DataDomain"] == "energy-consumption-lighting" or
+    r["DataDomain"] == "energy-consumption"
+  )
+  |> filter(fn: (r) => r["EseObjectId"] == "775")
+  |> aggregateWindow(every: 1d, fn: mean, createEmpty: false)
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+join(
+  tables: {metaData, data},
+  on: ["EseObjectId", "CustomerId"]
+)
+```
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+```flux
+metaData=from(bucket: "metadata")
+  |> range(start: 0) 
+  |> filter(fn: (r) => r["_measurement"] == "device")
+  |> last()
+  |> drop(columns: ["_value","_field","_measurement","_start","_stop","_time"])
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+eventData = from(bucket: "raw_data")
+  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+  |> filter(fn: (r) => r["_measurement"] == "Temperature")
+  |> aggregateWindow(every: 1h, fn: mean, createEmpty: false)
+
+join(
+  tables: { metaData,  eventData},
+  on: ["EseDeviceId","CustomerId","EseObjectId"]
+)
+|> keep(columns:["ObjectName","_time","_value"])
+```

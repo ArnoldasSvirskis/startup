@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Energus.ChatBot.ApiService/Energus.ChatBot.ApiService.csproj" />
+    <Project Path="src/Energus.ChatBot.AppHost/Energus.ChatBot.AppHost.csproj" />
+    <Project Path="src/Energus.ChatBot.ServiceDefaults/Energus.ChatBot.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Energus.ChatBot.Tests/Energus.ChatBot.Tests.csproj" />
+  </Folder>
+</Solution>

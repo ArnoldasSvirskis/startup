@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Analytical Dashboard Design System
+All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    /* Dashboard specific colors */
+    --dashboard-primary: 149 63% 54%;        /* #36D691 - Primary accent green */
+    --dashboard-primary-foreground: 0 0% 100%;
+    --dashboard-sidebar: 218 22% 16%;        /* #202532 - Sidebar background */
+    --dashboard-sidebar-foreground: 0 0% 100%;
+    
+    /* Enhanced semantic colors */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --card-border: 220 13% 91%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 149 63% 54%;                  /* Using dashboard primary */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 13% 97%;                /* Subtle gray for secondary elements */
+    --secondary-foreground: 222.2 84% 4.9%;
+
+    --muted: 220 13% 97%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 149 63% 96%;                   /* Light green accent */
+    --accent-foreground: 149 63% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Interactive states */
+    --border: 220 13% 84%;
+    --border-strong: 220 13% 74%;
+    --input: 220 13% 91%;
+    --ring: 149 63% 54%;                     /* Focus ring matches primary */
+
+    /* Heatmap colors for professional analytics */
+    --heatmap-low: 48 96% 89%;                   /* Light yellow #FEF3C7 */
+    --heatmap-low-medium: 60 91% 87%;            /* Yellow-green blend */
+    --heatmap-medium: 151 81% 89%;               /* Soft green #D1FAE5 */
+    --heatmap-medium-high: 291 84% 92%;          /* Green-pink blend */
+    --heatmap-high: 322 87% 95%;                 /* Light pink #FCE7F3 */
+    --heatmap-alert: 0 84% 60%;                  /* Red for significant increases */
+    --heatmap-alert-border: 0 84% 50%;           /* Darker red for borders */
+
+    /* Chart colors */
+    --chart-1: 149 63% 54%;                      /* Primary green */
+    --chart-2: 221 83% 53%;                      /* Blue for secondary data */
+    --chart-3: 262 83% 58%;                      /* Purple */
+    --chart-4: 41 96% 50%;                       /* Orange */
+    --chart-5: 340 82% 52%;                      /* Red-pink */
+
+    /* Layout */
+    --radius: 0.5rem;
+
+    /* Control Heights */
+    --control-height-sm: 2rem;           /* 32px / h-8 */
+    --control-height-default: 2.25rem;   /* 36px / h-9 */
+    --control-height-lg: 2.5rem;         /* 40px / h-10 */
+
+    /* Container Spacing */
+    --container-padding-sm: 0.75rem;     /* 12px */
+    --container-padding: 1rem;           /* 16px */
+    --container-padding-lg: 1.5rem;      /* 24px */
+
+    /* Gaps */
+    --gap-compact: 0.25rem;              /* 4px */
+    --gap-sm: 0.5rem;                    /* 8px */
+    --gap-default: 1rem;                 /* 16px */
+    --gap-lg: 1.5rem;                    /* 24px */
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode - enhanced for dashboard */
+    --background: 218 22% 8%;              /* Darker than sidebar for contrast */
+    --foreground: 210 40% 98%;
+
+    /* Dashboard colors adapted for dark mode */
+    --dashboard-primary: 149 63% 54%;      /* Same green works well in dark */
+    --dashboard-primary-foreground: 0 0% 100%;
+    --dashboard-sidebar: 218 22% 12%;      /* Slightly lighter than bg */
+    --dashboard-sidebar-foreground: 0 0% 100%;
+
+    --card: 218 22% 12%;
+    --card-foreground: 210 40% 98%;
+    --card-border: 217.2 32.6% 17.5%;
+
+    --popover: 218 22% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 149 63% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 149 63% 15%;                 /* Dark green accent */
+    --accent-foreground: 149 63% 85%;
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 25%;
+    --border-strong: 217.2 32.6% 35%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 149 63% 54%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Dark mode heatmap colors */
+    --heatmap-low: 48 54% 25%;                   /* Dark yellow */
+    --heatmap-low-medium: 60 41% 27%;            /* Dark yellow-green */
+    --heatmap-medium: 151 41% 25%;               /* Dark green */
+    --heatmap-medium-high: 291 44% 30%;          /* Dark green-pink */
+    --heatmap-high: 322 47% 35%;                 /* Dark pink */
+    --heatmap-alert: 0 84% 60%;                  /* Same alert red */
+    --heatmap-alert-border: 0 84% 50%;           /* Same alert border */
+
+    /* Chart colors for dark mode */
+    --chart-1: 149 63% 54%;                      /* Primary green */
+    --chart-2: 221 83% 63%;                      /* Brighter blue for dark mode */
+    --chart-3: 262 83% 68%;                      /* Brighter purple */
+    --chart-4: 41 96% 60%;                       /* Brighter orange */
+    --chart-5: 340 82% 62%;                      /* Brighter red-pink */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .widget-card {
+    @apply bg-card rounded-xl;
+    border: 1.5px solid hsl(var(--border-strong));
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .widget-card:hover {
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+  }
+}
+
+/* ========================================
+   AI AGENT / COPILOT CHAT STYLES ONLY
+   These styles are scoped to chat components
+   ======================================== */
+
+/* CopilotKit theming - scoped to copilot elements only */
+.draggable-chat-theme,
+[data-copilot-popup],
+[data-copilot-sidebar] {
+  --background: var(--dashboard-sidebar);
+  --foreground: var(--dashboard-sidebar-foreground);
+  --card: var(--dashboard-sidebar);
+  --card-foreground: var(--dashboard-sidebar-foreground);
+  --popover: var(--dashboard-sidebar);
+  --popover-foreground: var(--dashboard-sidebar-foreground);
+  --muted: 218 22% 20%;
+  --muted-foreground: 215 20.2% 70%;
+  --border: 218 22% 26%;
+  --input: 218 22% 18%;
+  --accent: 218 22% 22%;
+  --accent-foreground: var(--dashboard-sidebar-foreground);
+  --primary: var(--dashboard-primary);
+  --primary-foreground: var(--dashboard-primary-foreground);
+  --secondary: 218 22% 20%;
+  --secondary-foreground: var(--dashboard-sidebar-foreground);
+  --destructive: 0 62.8% 50.6%;
+  --destructive-foreground: 210 40% 98%;
+  --ring: var(--dashboard-primary);
+}
+
+/* Force CopilotKit shell + header fully opaque */
+[data-copilot-popup],
+[data-copilot-sidebar] {
+  background-color: hsl(var(--dashboard-sidebar)) !important;
+  color: hsl(var(--dashboard-sidebar-foreground)) !important;
+}
+
+[data-copilot-popup] [data-slot="copilot-modal-header"],
+[data-copilot-sidebar] [data-slot="copilot-modal-header"],
+.draggable-chat-theme [data-slot="copilot-modal-header"] {
+  background-color: hsl(var(--dashboard-sidebar)) !important;
+  color: hsl(var(--dashboard-sidebar-foreground)) !important;
+  backdrop-filter: none !important;
+}
+
+/* Fix chat input: CopilotKit input container is hard-coded to bg-white */
+[data-copilot-popup] .bg-white,
+[data-copilot-sidebar] .bg-white,
+.draggable-chat-theme .bg-white {
+  background-color: hsl(218 22% 18%) !important;
+}
+
+/* Dark-mode hard-coded bg (#303030) used by CopilotKit */
+.dark [data-copilot-popup] .dark\:bg-\[\#303030\],
+.dark [data-copilot-sidebar] .dark\:bg-\[\#303030\],
+.dark .draggable-chat-theme .dark\:bg-\[\#303030\] {
+  background-color: hsl(218 22% 18%) !important;
+}
+
+[data-copilot-popup] textarea,
+[data-copilot-sidebar] textarea,
+.draggable-chat-theme textarea {
+  color: hsl(var(--dashboard-sidebar-foreground)) !important;
+  caret-color: hsl(var(--dashboard-sidebar-foreground)) !important;
+  background-color: transparent;
+}
+
+[data-copilot-popup] textarea::placeholder,
+[data-copilot-sidebar] textarea::placeholder,
+.draggable-chat-theme textarea::placeholder {
+  color: hsl(215 20.2% 70%) !important;
+  opacity: 1;
+}
+
+.draggable-chat-theme [data-message-id],
+.draggable-chat-theme [data-message-id] *,
+.draggable-chat-theme [data-message-id] .prose,
+.draggable-chat-theme [data-message-id] .prose * {
+  color: hsl(var(--dashboard-sidebar-foreground)) !important;
+}
+
+.copilot-chat-shell * {
+  scrollbar-color: hsl(215 20.2% 70% / 0.6) hsl(218 22% 16%);
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+.copilot-chat-shell *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.copilot-chat-shell *::-webkit-scrollbar-track {
+  background: hsl(218 22% 16%);
+}
+
+.copilot-chat-shell *::-webkit-scrollbar-thumb {
+  background: hsl(215 20.2% 70% / 0.55);
+  border-radius: 999px;
+}
+
+.copilot-chat-shell *::-webkit-scrollbar-thumb:hover {
+  background: hsl(215 20.2% 70% / 0.75);
+}
+
+/* ========================================
+   ChatV2 Page - Scoped Styles
+   ======================================== */
+
+.chat-v2-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Message area scrolling */
+.chat-v2-container .chat-v2-messages {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.5rem 1rem;
+}
+
+/* Input area fixed at bottom */
+.chat-v2-container .chat-v2-input-area {
+  flex-shrink: 0;
+  background: hsl(var(--background));
+  border-top: 1px solid hsl(var(--border));
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+/* Smooth scrollbar for chat messages */
+.chat-v2-container .chat-v2-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-v2-container .chat-v2-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-v2-container .chat-v2-messages::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+.chat-v2-container .chat-v2-messages::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
