@@ -1,8 +1,9 @@
 using Energus.EnNerio.Assistant.Core.Options;
+using Energus.EnNerio.Assistant.Models;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
-namespace Energus.EnNerio.Assistant.Services.Conversations;
+namespace Energus.EnNerio.Assistant.Infrastructure.Persistence;
 
 public sealed class MongoChatStoreInitializer : IHostedService
 {

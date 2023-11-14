@@ -1,27 +1,26 @@
 using Energus.EnNerio.Assistant.Core.Clients.Abstractions;
 using Energus.EnNerio.Assistant.Middleware;
-using Energus.EnNerio.Assistant.Services.Abstractions;
-using Energus.EnNerio.Assistant.Services.Conversations;
-using System.Collections.Generic;
 using Microsoft.Agents.AI;
 using Microsoft.Agents.AI.Mem0;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.AI;
 using static Microsoft.Agents.AI.ChatClientAgentOptions;
+using Energus.EnNerio.Assistant.Infrastructure.Persistence;
+using Energus.EnNerio.Assistant.Agents.Abstractions;
+using Energus.EnNerio.Assistant.Infrastructure.Persistence.Abstractions;
 
-namespace Energus.EnNerio.Assistant.Services.Agents;
+namespace Energus.EnNerio.Assistant.Agents;
 
 public class OrhestrationAgent(
     ILogger<OrhestrationAgent> logger,
     [FromKeyedServices(Constants.OpenAiGpt51)] IChatClient chatClient,
     [FromKeyedServices("analytics")] IMcpClient mcpClient,
-    MongoChatHistoryRepository chatHistoryRepository,
+    IMongoChatHistoryRepository chatHistoryRepository,
     IHttpClientFactory httpClientFactory,
     Mem0ProviderOptions mem0ProviderOptions,
     ILoggerFactory loggerFactory,
-    IHttpContextAccessor httpContextAccessor) : IAgent
+    IHttpContextAccessor httpContextAccessor) : CustomAIAgent
 {
-    public async Task<AIAgent> CreateAsync(CancellationToken ct)
+    public override async Task<AIAgent> CreateAsync(CancellationToken ct)
     {
 
         await mcpClient.CreateMcpClientAsync(ct);

@@ -1,4 +1,3 @@
-using Energus.EnNerio.Assistant.Services.Agents;
 using System.ComponentModel.DataAnnotations;
 
 namespace Energus.EnNerio.Assistant.Core.Options;
