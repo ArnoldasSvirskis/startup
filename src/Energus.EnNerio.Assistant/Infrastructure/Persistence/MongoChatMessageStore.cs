@@ -1,33 +1,26 @@
 using System.Text.Json;
+using Energus.EnNerio.Assistant.Infrastructure.Persistence.Abstractions;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 
-namespace Energus.EnNerio.Assistant.Services.Conversations;
+namespace Energus.EnNerio.Assistant.Infrastructure.Persistence;
 
-public sealed class MongoChatMessageStore : ChatMessageStore
+public sealed class MongoChatMessageStore(
+    IMongoChatHistoryRepository repository,
+    MongoChatMessageStore.StoreState? state = null,
+    JsonSerializerOptions? jsonSerializerOptions = null) : ChatMessageStore
 {
-    private readonly MongoChatHistoryRepository _repository;
-    private readonly JsonSerializerOptions _serializerOptions;
+    private readonly JsonSerializerOptions _serializerOptions = jsonSerializerOptions ?? new JsonSerializerOptions(JsonSerializerDefaults.Web);
 
     public MongoChatMessageStore(
-        MongoChatHistoryRepository repository,
+        IMongoChatHistoryRepository repository,
         JsonElement serializedState,
         JsonSerializerOptions? jsonSerializerOptions = null)
         : this(repository, DeserializeState(serializedState, jsonSerializerOptions), jsonSerializerOptions)
     {
     }
 
-    public MongoChatMessageStore(
-        MongoChatHistoryRepository repository,
-        StoreState? state = null,
-        JsonSerializerOptions? jsonSerializerOptions = null)
-    {
-        _repository = repository;
-        _serializerOptions = jsonSerializerOptions ?? new JsonSerializerOptions(JsonSerializerDefaults.Web);
-        State = state ?? new StoreState();
-    }
-
-    public StoreState State { get; }
+    public StoreState State { get; } = state ?? new StoreState();
 
     public override async Task AddMessagesAsync(IEnumerable<ChatMessage> messages, CancellationToken cancellationToken)
     {
@@ -42,17 +35,17 @@ public sealed class MongoChatMessageStore : ChatMessageStore
             return;
         }
 
-        await _repository.AddMessagesAsync(State.ThreadId!, State.UserId, batch, cancellationToken);
+        await repository.AddMessagesAsync(State.ThreadId!, State.UserId, batch, cancellationToken);
     }
 
     public override async Task<IEnumerable<ChatMessage>> GetMessagesAsync(CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(State.ThreadId))
         {
-            return Array.Empty<ChatMessage>();
+            return [];
         }
 
-        return await _repository.GetChatMessagesAsync(State.ThreadId, State.UserId, cancellationToken);
+        return await repository.GetChatMessagesAsync(State.ThreadId, State.UserId, cancellationToken);
     }
 
     public override JsonElement Serialize(JsonSerializerOptions? jsonSerializerOptions = null)
@@ -94,5 +87,4 @@ public sealed class MongoChatMessageStore : ChatMessageStore
 
         return new StoreState();
     }
-
 }

@@ -1,23 +1,28 @@
 {
-  "$schema": "https://json.schemastore.org/launchsettings.json",
   "profiles": {
     "http": {
       "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://localhost:5326",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      }
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ENERGUS_CONFIG": "{\"influxDb\":{\"bucket\":\"init-bucket\",\"db\":\"mydb\",\"host\":\"192.168.0.48\",\"organization\":\"energus-innovations\",\"password\":\"admin-password\",\"port\":32004,\"token\":\"mgKnsvT3_yXq4WYCp7Ct4onH08P32_K0zJjXoF5PkVGBLYo-pyy2KOyI7pQ8t3JAf0ghKphjQTci0w6smSy0Kg==\",\"username\":\"admin\"},\"mongodb\":{\"host\":\"192.168.0.48\",\"password\":\"example\",\"port\":32005,\"username\":\"root\"},\"msSqlConnection\":{\"dev\":\"Server=192.168.0.154\\\\DEV,1435;Database=EnergusDB1;User Id=test;Password=gorantifex91+;TrustServerCertificate=True\",\"prod\":\"Server=192.168.0.157;Database=EnergusDB1;User Id=test;Password=gorantifex91+;TrustServerCertificate=True\"},\"rabbitmq\":{\"host\":\"192.168.0.48\",\"password\":\"guest\",\"port\":31672,\"prefetchCount\":1,\"username\":\"guest\",\"virtualHost\":\"/\"},\"redis\":{\"host\":\"192.168.0.48\",\"port\":32289}}"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5113"
     },
-    "https": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "https://localhost:7436;http://localhost:5326",
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/hangfire",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      }
+        "ASPNETCORE_HTTPS_PORTS": "8081",
+        "ASPNETCORE_HTTP_PORTS": "8080",
+        "ENERGUS_CONFIG": "{\"influxDb\":{\"bucket\":\"init-bucket\",\"db\":\"mydb\",\"host\":\"192.168.0.48\",\"organization\":\"energus-innovations\",\"password\":\"admin-password\",\"port\":32004,\"token\":\"mgKnsvT3_yXq4WYCp7Ct4onH08P32_K0zJjXoF5PkVGBLYo-pyy2KOyI7pQ8t3JAf0ghKphjQTci0w6smSy0Kg==\",\"username\":\"admin\"},\"mongodb\":{\"host\":\"192.168.0.48\",\"password\":\"example\",\"port\":32005,\"username\":\"root\"},\"msSqlConnection\":{\"dev\":\"Server=192.168.0.154\\\\DEV,1435;Database=EnergusDB1;User Id=test;Password=gorantifex91+;TrustServerCertificate=True\",\"prod\":\"Server=192.168.0.157;Database=EnergusDB1;User Id=test;Password=gorantifex91+;TrustServerCertificate=True\"},\"rabbitmq\":{\"host\":\"192.168.0.48\",\"password\":\"guest\",\"port\":31672,\"prefetchCount\":1,\"username\":\"guest\",\"virtualHost\":\"/\"},\"redis\":{\"host\":\"192.168.0.48\",\"port\":32289}}"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
     }
-  }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json"
 }

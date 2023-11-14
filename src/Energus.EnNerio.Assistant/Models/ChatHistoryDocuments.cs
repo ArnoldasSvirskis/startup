@@ -1,7 +1,7 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
-namespace Energus.EnNerio.Assistant.Services.Conversations;
+namespace Energus.EnNerio.Assistant.Models;
 
 internal sealed class ChatThreadDocument
 {

@@ -1,13 +1,14 @@
 using System.Text.Json;
 using Energus.EnNerio.Assistant.Core.Options;
+using Energus.EnNerio.Assistant.Infrastructure.Persistence.Abstractions;
+using Energus.EnNerio.Assistant.Models;
 using Microsoft.Extensions.AI;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 
-namespace Energus.EnNerio.Assistant.Services.Conversations;
+namespace Energus.EnNerio.Assistant.Infrastructure.Persistence;
 
-public sealed class MongoChatHistoryRepository
+public class MongoChatHistoryRepository : IMongoChatHistoryRepository
 {
     private readonly IMongoCollection<ChatThreadDocument> _threadCollection;
     private readonly IMongoCollection<ChatMessageDocument> _messageCollection;
@@ -203,15 +204,6 @@ public sealed class MongoChatHistoryRepository
         }
 
         return results;
-    }
-
-    public Task<string> CreateThreadAsync(string? userId, string? title, CancellationToken cancellationToken)
-    {
-        _ = userId;
-        _ = title;
-        _ = cancellationToken;
-        var threadId = Guid.NewGuid().ToString("N");
-        return Task.FromResult(threadId);
     }
 
     private async Task UpsertThreadMetadataAsync(

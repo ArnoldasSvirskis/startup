@@ -1,11 +1,11 @@
-﻿using Energus.EnNerio.Assistant.Services.Abstractions;
+﻿using Energus.EnNerio.Assistant.Agents.Abstractions;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using System.Runtime.CompilerServices;
 
 namespace Energus.EnNerio.Assistant.Middleware;
 
-public class AgentMiddleware(ILogger<IAgent> logger)
+public class AgentMiddleware(ILogger<CustomAIAgent> logger)
 {
     public static Task<AgentRunResponse> PassThroughRunMiddleware(
         IEnumerable<ChatMessage> messages,
